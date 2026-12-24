@@ -1,0 +1,6 @@
+# Python 虚拟环境与缓存，无需提交到远程仓库
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/

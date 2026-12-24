@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Login page for Automation Testing Practice</title>
+    <style>
+        body {font-family:Arial; padding:30px;max-width:500px;margin:0 auto;}
+        #flash {
+            padding:12px;
+            margin-bottom:15px;
+            display:none;
+        }
+        .success{background:#dff2bf;color:#4F8A10;}
+        .error{background:#ffbaba;color:#D8000C;}
+        div.item{margin:10px 0;}
+        input{padding:6px;width:300px;font-size:14px;}
+        button{padding:8px 16px;cursor:pointer;}
+    </style>
+</head>
+<body>
+<h2>Login Page</h2>
+
+<!-- 消息提示框，和线上站点DOM完全一致 #flash > b -->
+<div id="flash">
+    <b></b>
+</div>
+
+<div class="item">
+    <label>Username</label><br>
+    <input type="text" name="username">
+</div>
+<div class="item">
+    <label>Password</label><br>
+    <input type="password" name="password">
+</div>
+<div class="item">
+    <button id="submit-login">Login</button>
+</div>
+
+<script>
+const flashDom = document.querySelector("#flash");
+const flashB = flashDom.querySelector("b");
+const inputUser = document.querySelector("input[name='username']");
+const inputPwd = document.querySelector("input[name='password']");
+const btnSubmit = document.querySelector("#submit-login");
+
+// 正确账号密码 和线上站点保持一致
+const REAL_USER = "practice";
+const REAL_PWD = "SuperSecretPassword!";
+
+btnSubmit.onclick = function (){
+    let u = inputUser.value.trim();
+    let p = inputPwd.value.trim();
+    flashDom.style.display = "block";
+
+    if(u === REAL_USER && p === REAL_PWD){
+        // 登录成功
+        flashDom.className = "success";
+        flashB.innerText = "You logged into a secure area!";
+    }else if(u === REAL_USER && p !== REAL_PWD){
+        // 密码错误
+        flashDom.className = "error";
+        flashB.innerText = "Your password is invalid!";
+    }else{
+        // 用户名错误
+        flashDom.className = "error";
+        flashB.innerText = "Your username is invalid!";
+    }
+}
+</script>
+
+</body>
+</html>
